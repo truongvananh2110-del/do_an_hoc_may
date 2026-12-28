@@ -1,0 +1,140 @@
+{
+  "url_length": {
+    "benign_mean": 52.509,
+    "benign_std": 33.6031,
+    "malicious_mean": 62.4022,
+    "malicious_std": 53.0745
+  },
+  "hostname_length": {
+    "benign_mean": 15.1857,
+    "benign_std": 5.4688,
+    "malicious_mean": 17.1074,
+    "malicious_std": 8.2151
+  },
+  "path_length": {
+    "benign_mean": 33.118,
+    "benign_std": 31.3664,
+    "malicious_mean": 22.3314,
+    "malicious_std": 23.8709
+  },
+  "num_dots": {
+    "benign_mean": 1.6676,
+    "benign_std": 1.1431,
+    "malicious_mean": 2.2903,
+    "malicious_std": 1.4894
+  },
+  "num_hyphens": {
+    "benign_mean": 2.0885,
+    "benign_std": 3.63,
+    "malicious_mean": 1.0197,
+    "malicious_std": 2.0208
+  },
+  "num_underscores": {
+    "benign_mean": 0.4648,
+    "benign_std": 1.4749,
+    "malicious_mean": 0.3392,
+    "malicious_std": 0.756
+  },
+  "num_slashes": {
+    "benign_mean": 2.1476,
+    "benign_std": 1.5866,
+    "malicious_mean": 1.9391,
+    "malicious_std": 1.7165
+  },
+  "num_question_marks": {
+    "benign_mean": 0.1313,
+    "benign_std": 0.3397,
+    "malicious_mean": 0.3402,
+    "malicious_std": 0.4972
+  },
+  "num_equals": {
+    "benign_mean": 0.2485,
+    "benign_std": 0.9165,
+    "malicious_mean": 1.2288,
+    "malicious_std": 2.1435
+  },
+  "num_at": {
+    "benign_mean": 0.0002,
+    "benign_std": 0.0154,
+    "malicious_mean": 0.0091,
+    "malicious_std": 0.0981
+  },
+  "num_ampersands": {
+    "benign_mean": 0.112,
+    "benign_std": 0.6964,
+    "malicious_mean": 0.8981,
+    "malicious_std": 1.8288
+  },
+  "num_percent": {
+    "benign_mean": 0.6005,
+    "benign_std": 5.2453,
+    "malicious_mean": 0.1475,
+    "malicious_std": 1.9584
+  },
+  "num_digits": {
+    "benign_mean": 4.2697,
+    "benign_std": 8.1393,
+    "malicious_mean": 6.0359,
+    "malicious_std": 12.9119
+  },
+  "digit_ratio": {
+    "benign_mean": 0.063,
+    "benign_std": 0.0842,
+    "malicious_mean": 0.0933,
+    "malicious_std": 0.1451
+  },
+  "domain_entropy": {
+    "benign_mean": 3.2982,
+    "benign_std": 0.3435,
+    "malicious_mean": 3.3332,
+    "malicious_std": 0.4243
+  },
+  "has_ip_address": {
+    "benign_mean": 0.0001,
+    "benign_std": 0.0077,
+    "malicious_mean": 0.07,
+    "malicious_std": 0.2551
+  },
+  "subdomain_count": {
+    "benign_mean": 0.1381,
+    "benign_std": 0.3606,
+    "malicious_mean": 0.1769,
+    "malicious_std": 0.7686
+  },
+  "suspicious_keyword_count": {
+    "benign_mean": 0.0258,
+    "benign_std": 0.1741,
+    "malicious_mean": 0.1397,
+    "malicious_std": 0.4626
+  },
+  "has_shortener": {
+    "benign_mean": 0.0001,
+    "benign_std": 0.0109,
+    "malicious_mean": 0.0004,
+    "malicious_std": 0.0195
+  },
+  "url_entropy": {
+    "benign_mean": 4.0885,
+    "benign_std": 0.3747,
+    "malicious_mean": 4.1498,
+    "malicious_std": 0.4467
+  },
+  "typosquat_similarity": {
+    "benign_mean": 0.0001,
+    "benign_std": 0.0112,
+    "malicious_mean": 0.0002,
+    "malicious_std": 0.0124
+  },
+  "brand_in_subdomain_or_path": {
+    "benign_mean": 0.0056,
+    "benign_std": 0.0743,
+    "malicious_mean": 0.0325,
+    "malicious_std": 0.1773
+  },
+  "suspicious_tld": {
+    "benign_mean": 0.0001,
+    "benign_std": 0.0077,
+    "malicious_mean": 0.016,
+    "malicious_std": 0.1254
+  }
+}

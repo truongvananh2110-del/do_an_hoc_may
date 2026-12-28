@@ -1,0 +1,15 @@
+{
+  "features": [
+    "p1_url",
+    "p2_web_ml_oof",
+    "rule_risk"
+  ],
+  "coefficients": [
+    4.528954031913172,
+    5.11470738259129,
+    1.262801566587845
+  ],
+  "intercept": -5.835407039942056,
+  "rows": 1762,
+  "root_domains": 1669
+}

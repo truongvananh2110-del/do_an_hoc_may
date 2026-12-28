@@ -1,0 +1,48 @@
+{
+  "policy_version": "web-evidence-v4",
+  "scope": "controlled_rendered_html_benchmark",
+  "n_cases": 24,
+  "n_benign": 12,
+  "n_malicious": 12,
+  "layer3_trigger_rate_pct": 70.8,
+  "median_latency_ms": 1637.6,
+  "threshold": 0.47,
+  "static_2layer_metrics": {
+    "Accuracy": 0.7083,
+    "Precision": 0.6667,
+    "Recall": 0.8333,
+    "F1_Score": 0.7407,
+    "TN": 7,
+    "FP": 5,
+    "FN": 2,
+    "TP": 10
+  },
+  "auto_3layer_metrics": {
+    "Accuracy": 0.7917,
+    "Precision": 0.7059,
+    "Recall": 1.0,
+    "F1_Score": 0.8276,
+    "TN": 7,
+    "FP": 5,
+    "FN": 0,
+    "TP": 12
+  },
+  "auto_verdict_by_label": {
+    "high": {
+      "0": 5,
+      "1": 12
+    },
+    "review": {
+      "0": 3,
+      "1": 0
+    },
+    "low": {
+      "0": 4,
+      "1": 0
+    },
+    "unverified": {
+      "0": 0,
+      "1": 0
+    }
+  }
+}

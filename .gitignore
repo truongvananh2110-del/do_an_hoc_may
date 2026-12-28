@@ -1,0 +1,8 @@
+/models/minilm/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.tmp
+*.part

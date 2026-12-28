@@ -1,0 +1,193 @@
+{
+  "python": {
+    "url": "https://www.python.org/",
+    "logos": [
+      {
+        "shape": "ffffffffffffcff3ffcfe7f7c6e2df84001f00000f00000f80000f84000f84dfff8ddfffcd9fffffffffffffffffffff",
+        "ratio": 3.54
+      }
+    ],
+    "layout": "ffffffffffffffffffffffffffffd83ffffffffffffffffffffffffffff83fffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "github": {
+    "url": "https://github.com/",
+    "logos": [
+      {
+        "shape": "00000001ff800ffff01ffff83c763c7c003e7c003e78001ef8001f7c003e7e007e73c3fe3981fc1c01f80781e0008080",
+        "ratio": 1.0
+      }
+    ],
+    "layout": null
+  },
+  "google": {
+    "url": "https://www.google.com/",
+    "logos": [
+      {
+        "shape": "000000000000000000000000780010f80030c399f69fffff9e677fce677cfbffff7399f60003400001c0000000000000",
+        "ratio": 2.03
+      }
+    ],
+    "layout": null
+  },
+  "vietcombank": {
+    "url": "https://www.vietcombank.com.vn/",
+    "logos": [
+      {
+        "shape": "0000780000fc0000fc0000ec0000ec000068000078000078000038000030a20102bfffffffffffff3ffeffffff5fffff",
+        "ratio": 2.9
+      }
+    ],
+    "layout": "fee00000f9b8000003bc000003bc0000fffc0000ffc00000000000000000000000000000000000007ffffffeffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "bidv": {
+    "url": "https://bidv.com.vn/",
+    "logos": [
+      {
+        "shape": "7cee38feeec0ceef80fdc714fdc722f9c704000008070a0000001e1c8a00fefa008010009fbb7e122002050648af5f58",
+        "ratio": 1.28
+      },
+      {
+        "shape": "e1c000f7c8c0f7e880f7e8809738809f38809f39809f3d80971d80971d80f71d80f71d00f715009715009f15009f1700",
+        "ratio": 5.68
+      },
+      {
+        "shape": "3ffffc7ffffeffffffffe7ffffe7ffffe7ffff00ffff00ffff83ffffc3ffff81ffffbdffffffffffffff7ffffe3ffffc",
+        "ratio": 1.38
+      }
+    ],
+    "layout": "7003fffe7003bffe0000000000000000000000000000000000000000000000000000000000000000000000003f0000003f0000003f000000000000010000000100000001000000000000000000000000000000000000000079f3c73efff3c71e"
+  },
+  "vietinbank": {
+    "url": "https://www.vietinbank.vn/",
+    "logos": [
+      {
+        "shape": "7feffe607ffe402ffe602efe6002fe6002fe63c7fe6fe6fe7ffef87f7e800080003e3c00000000000000000000000000",
+        "ratio": 1.0
+      },
+      {
+        "shape": "12fff00f01081f98003f8000ff0000f7000080000180000180000180000100000000000000000000000030000c1e3c78",
+        "ratio": 1.0
+      },
+      {
+        "shape": "003fff001fff0007ff0007ff000fff001fff0067ff0187ff0787ffffffffffffffffffffffffffffffffffffffffffff",
+        "ratio": 1.0
+      }
+    ],
+    "layout": "ffffffff7ffe003e7fe0003e7fff003c000000000000000000000000000000000000000100000003000000030000000300000001000000000000000000000000000000000000000000000000000000007ffffffe7ffffffe7ffffffe7ffffffe"
+  },
+  "acb": {
+    "url": "https://acb.com.vn/",
+    "logos": [],
+    "layout": "56fb01db000000908f7ef07f0ffef87f800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000001324c8003b76dc003b76dc0000000000006010001ffff80"
+  },
+  "vpbank": {
+    "url": "https://www.vpbank.com.vn/",
+    "logos": [
+      {
+        "shape": "0000000000000000000000000000000700700380e001e3c000f780003e00001c00000000000000000000000000000000",
+        "ratio": 1.04
+      },
+      {
+        "shape": "00000000180001ffc007ffe00ffbf81ff0f81ff9fc3f3ffc3e1ffc3c0ffc1f3e7c0ffe7807fff003ffc0007e00000000",
+        "ratio": 1.0
+      }
+    ],
+    "layout": "001fffff000ffff10007ffff0007ffff0003ffff0003ffff0001ffff0001ffff0000ffff00401fff147b07ff00001fff00003fff00007fbf00003fbf00003f9f00003f9f00003f1f00003f1f00000c0f0000000180000001800384177fefffff"
+  },
+  "momo": {
+    "url": "https://www.momo.vn/",
+    "logos": [
+      {
+        "shape": "f800000800000111088f31980d309081b09881b6d381bed790fb7db8fb7df2da65f3ffffe7149aefffff01ffff000000",
+        "ratio": 3.33
+      },
+      {
+        "shape": "0000000000000000000000000000000000000381c003e7c001ff80007e00003c00000000000000000000000000000000",
+        "ratio": 1.0
+      },
+      {
+        "shape": "0000000000000000000000000000000000000381c003e7c001ff00007e00003800000000000000000000000000000000",
+        "ratio": 1.0
+      }
+    ],
+    "layout": null
+  },
+  "zalopay": {
+    "url": "https://zalopay.vn/",
+    "logos": [
+      {
+        "shape": "e00000b80000f97000fbf000eff000fff000f0c000000000e98000edc000fff800fff800ff7800001000000000000000",
+        "ratio": 2.5
+      },
+      {
+        "shape": "e00984010bfc1d8afd0d0bed0cbffc84fffce57fffe5780ceffc00debc00d03e04003c0000089d018bdf018bde010bde",
+        "ratio": 3.5
+      },
+      {
+        "shape": "00000000000000000000000000000000000000000000000000000000000099c006c1c43efbfe3fdff636dbff3f19be1f",
+        "ratio": 1.0
+      }
+    ],
+    "layout": "c0000000c0000000e0000000fff80000fffdfffeff03fffef8fffffeff7ffffee0fffffeff7ffffefffffffef8000000ff000000000000007e000000060000007c0000007e000000700000007e000000000000007f000000e000000080000000"
+  },
+  "vnpay": {
+    "url": "https://vnpay.vn/",
+    "logos": [
+      {
+        "shape": "ee0000fe0000ff0000ff8000ff8000fc8000ff8000ff0000fe0000fe0000fc8000fd8000fb8000f7fe0f00fe07000000",
+        "ratio": 2.44
+      },
+      {
+        "shape": "fe0000860000ff0000cf8000878000fc8000ff8000ff0000ff0000fe0000fe8000fd8000fb8000f78000e30000000000",
+        "ratio": 2.44
+      },
+      {
+        "shape": "ffffffe00000e00001e00001e00001e00001e00001000001800001800001800001800001800001800001000000ffffff",
+        "ratio": 3.28
+      }
+    ],
+    "layout": null
+  },
+  "microsoft": {
+    "url": "https://www.microsoft.com/",
+    "logos": [
+      {
+        "shape": "0000000000000000000000000000000000000620200ffff61ffff61ffff6000000000000000000000000000000000000",
+        "ratio": 2.16
+      }
+    ],
+    "layout": null
+  },
+  "apple": {
+    "url": "https://www.apple.com/",
+    "logos": [
+      {
+        "shape": "0000000000000000000000000000000000007d88407fbfff7db79f7dbd9e000000000000000000000000000000000000",
+        "ratio": 0.68
+      },
+      {
+        "shape": "0000000000000000000000000000000000005f800b5fdf7f5fbf77581f3f000000000000000000000000000000000000",
+        "ratio": 0.55
+      },
+      {
+        "shape": "000000000000000000000000000000000000bf0800ffffeffb7fbff37faf000000000000000000000000000000000000",
+        "ratio": 0.86
+      }
+    ],
+    "layout": null
+  },
+  "pypi": {
+    "url": "https://pypi.org/",
+    "logos": [
+      {
+        "shape": "fffffffffffffffffffffffffffff0fe1cf0f07ff0e1ffc0e1f80001f80000f000000007f801ffffffffffffffffffff",
+        "ratio": 0.75
+      },
+      {
+        "shape": "fffffffffffffffffbff3cf0fe3cf0f87ff0e1fff0e1ffc0e1fe00c1fc0001fc0001fc0000600180001ff800ffff07ff",
+        "ratio": 1.14
+      }
+    ],
+    "layout": "ffffffffefffffffffffffffffffffffffffffffffffffffff5bdeffffffffffffffffffffffffffff0000ffff0000ffffffffffffffffffffffffffffffffffffffffff00000000000000000000000000000000000000000000000000000000"
+  }
+}
