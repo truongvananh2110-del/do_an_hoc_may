@@ -141,7 +141,11 @@ BRAND_SITES = {
     "techcombank": ("techcombank.com", "techcombank.com.vn"),
     "vietinbank": ("vietinbank.vn",), "bidv": ("bidv.com.vn",),
     "paypal": ("paypal.com",), "github": ("github.com",),
-    "google": ("google.com", "google.com.vn"), "microsoft": ("microsoft.com",),
+    "google": (
+        "google.com", "google.com.vn", "google.co.uk", "google.co.jp", "google.co.in",
+        "google.com.au", "google.com.sg", "google.de", "google.fr", "google.ca",
+        "google.co.kr", "google.com.tw", "google.com.br",
+    ), "microsoft": ("microsoft.com",),
     "apple": ("apple.com",), "openai": ("openai.com",), "chatgpt": ("chatgpt.com",),
     "claude": ("claude.ai",), "facebook": ("facebook.com",),
 }

@@ -2,7 +2,7 @@
 
 Nhập URL và nhấn **Phân tích URL**. Chế độ **Tự động** chạy mô hình URL, đọc HTML và dùng Stacking trong bước tổng hợp điểm. Tầng 3 chỉ chạy khi có HTML và gặp ít nhất một trong các tình huống sau.
 
-- Hai điểm URL và web nằm ở hai phía ngưỡng nguy cơ cao, hiện là 47%.
+- Hai điểm URL và web nằm ở hai phía ngưỡng nguy cơ cao (được nạp động từ `outputs/clean_eval/summary.json`, mặc định 47%, đợt huấn luyện mới nhất là 64%).
 - Tiêu đề hoặc tên miền có dấu hiệu mạo danh thương hiệu.
 - Trang có ô nhập hoặc yêu cầu liên quan đến mật khẩu, OTP hay thông tin thẻ.
 - Điểm tổng hợp từ 35% đến dưới ngưỡng nguy cơ cao, hoặc có cảnh báo bảo mật cần xem xét.

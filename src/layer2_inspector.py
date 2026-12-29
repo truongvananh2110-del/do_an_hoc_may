@@ -28,6 +28,11 @@ from urllib.request import (
 )
 
 try:
+    import certifi as _certifi
+except ImportError:
+    _certifi = None
+
+try:
     from publicsuffixlist import PublicSuffixList
     _SUFFIXES: PublicSuffixList | None = PublicSuffixList()
 except ImportError:
@@ -401,6 +406,17 @@ def _check_dns(hostname: str) -> tuple[str, bool]:
     return (chosen, False) if chosen else ("", False)
 
 
+def _build_tls_context() -> ssl.SSLContext:
+    """Create a default TLS context supplemented with certifi CAs (fixes Windows lazy AIA misses)."""
+    ctx = ssl.create_default_context()
+    if _certifi is not None:
+        try:
+            ctx.load_verify_locations(cafile=_certifi.where())
+        except OSError:
+            pass
+    return ctx
+
+
 def _check_ssl(
     hostname: str,
     timeout: float = 3.0,
@@ -411,7 +427,7 @@ def _check_ssl(
         return None, "", None, None
     target_addr = resolved_ip or hostname
     try:
-        ctx = ssl.create_default_context()
+        ctx = _build_tls_context()
         with socket.create_connection((target_addr, port), timeout=timeout) as sock:
             with ctx.wrap_socket(sock, server_hostname=hostname) as ssock:
                 cert = ssock.getpeercert()
@@ -747,7 +763,7 @@ class _PinnedHTTPHandler(HTTPHandler):
 
 class _PinnedHTTPSHandler(HTTPSHandler):
     def __init__(self, pinned_ips: dict[str, str]) -> None:
-        super().__init__(context=ssl.create_default_context())
+        super().__init__(context=_build_tls_context())
         self._conn_cls = _make_pinned_https_connection(pinned_ips)
 
     def https_open(self, req):

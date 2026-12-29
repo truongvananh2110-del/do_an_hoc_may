@@ -27,7 +27,11 @@ DOMAINS = {
     "momo": ("momo.vn",),
     "zalopay": ("zalopay.vn",),
     "vnpay": ("vnpay.vn",),
-    "google": ("google.com", "google.com.vn", "deepmind.google"),
+    "google": (
+        "google.com", "google.com.vn", "google.co.uk", "google.co.jp", "google.co.in",
+        "google.com.au", "google.com.sg", "google.de", "google.fr", "google.ca",
+        "google.co.kr", "google.com.tw", "google.com.br", "deepmind.google",
+    ),
     "github": ("github.com",),
     "python": ("python.org",),
     "microsoft": ("microsoft.com", "live.com"),

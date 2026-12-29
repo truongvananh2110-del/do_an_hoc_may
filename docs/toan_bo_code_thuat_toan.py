@@ -6,7 +6,7 @@ from __future__ import annotations
 
 #==================================================================================================
 # PHẦN 1 — TRÍCH XUẤT ĐẶC TRƯNG URL & CHUẨN HÓA CANONICAL (TẦNG 1)
-# Tệp gốc: src/features.py (577 dòng)
+# Tệp gốc: src/features.py (581 dòng)
 #==================================================================================================
 """Lexical & security URL feature extraction and Scikit-Learn custom transformer."""
 
@@ -151,7 +151,11 @@ BRAND_SITES = {
     "techcombank": ("techcombank.com", "techcombank.com.vn"),
     "vietinbank": ("vietinbank.vn",), "bidv": ("bidv.com.vn",),
     "paypal": ("paypal.com",), "github": ("github.com",),
-    "google": ("google.com", "google.com.vn"), "microsoft": ("microsoft.com",),
+    "google": (
+        "google.com", "google.com.vn", "google.co.uk", "google.co.jp", "google.co.in",
+        "google.com.au", "google.com.sg", "google.de", "google.fr", "google.ca",
+        "google.co.kr", "google.com.tw", "google.com.br",
+    ), "microsoft": ("microsoft.com",),
     "apple": ("apple.com",), "openai": ("openai.com",), "chatgpt": ("chatgpt.com",),
     "claude": ("claude.ai",), "facebook": ("facebook.com",),
 }
@@ -844,7 +848,7 @@ class WebDetector(ClassifierMixin, BaseEstimator):
 
 #==================================================================================================
 # PHẦN 3 — THANH TRA WEB AN TOÀN, CHỐNG SSRF, STACKING & PHÂN MỨC (TẦNG 2)
-# Tệp gốc: src/layer2_inspector.py (1022 dòng)
+# Tệp gốc: src/layer2_inspector.py (1038 dòng)
 #==================================================================================================
 """Layer-2 safe deep inspector for URLs (DNS, SSL/TLS, redirects, HTML/CSS/JS heuristics).
 
@@ -874,6 +878,11 @@ from urllib.request import (
     Request,
     build_opener,
 )
+
+try:
+    import certifi as _certifi
+except ImportError:
+    _certifi = None
 
 try:
     from publicsuffixlist import PublicSuffixList
@@ -1249,6 +1258,17 @@ def _check_dns(hostname: str) -> tuple[str, bool]:
     return (chosen, False) if chosen else ("", False)
 
 
+def _build_tls_context() -> ssl.SSLContext:
+    """Create a default TLS context supplemented with certifi CAs (fixes Windows lazy AIA misses)."""
+    ctx = ssl.create_default_context()
+    if _certifi is not None:
+        try:
+            ctx.load_verify_locations(cafile=_certifi.where())
+        except OSError:
+            pass
+    return ctx
+
+
 def _check_ssl(
     hostname: str,
     timeout: float = 3.0,
@@ -1259,7 +1279,7 @@ def _check_ssl(
         return None, "", None, None
     target_addr = resolved_ip or hostname
     try:
-        ctx = ssl.create_default_context()
+        ctx = _build_tls_context()
         with socket.create_connection((target_addr, port), timeout=timeout) as sock:
             with ctx.wrap_socket(sock, server_hostname=hostname) as ssock:
                 cert = ssock.getpeercert()
@@ -1595,7 +1615,7 @@ class _PinnedHTTPHandler(HTTPHandler):
 
 class _PinnedHTTPSHandler(HTTPSHandler):
     def __init__(self, pinned_ips: dict[str, str]) -> None:
-        super().__init__(context=ssl.create_default_context())
+        super().__init__(context=_build_tls_context())
         self._conn_cls = _make_pinned_https_connection(pinned_ips)
 
     def https_open(self, req):
@@ -1937,7 +1957,7 @@ def decide(p1: float, report: web.Layer2Report | None, meta_model=None,
 
 #==================================================================================================
 # PHẦN 5 — TẢI TÀI NGUYÊN & ĐỐI CHIẾU CHỮ KÝ HÌNH ẢNH (TẦNG 3 VISUAL)
-# Tệp gốc: src/visual.py (167 dòng)
+# Tệp gốc: src/visual.py (174 dòng)
 #==================================================================================================
 """Bounded static assets, isolated rendering and local visual signatures."""
 # [đã khai báo ở đầu tệp] from __future__ import annotations
@@ -1958,6 +1978,11 @@ from urllib.parse import urldefrag, urljoin, urlsplit
 import numpy as np
 from PIL import Image, ImageOps
 import urllib3
+
+try:
+    import certifi as _certifi
+except ImportError:
+    _certifi = None
 
 from src.layer2_inspector import _check_dns
 
@@ -2013,8 +2038,10 @@ def assets_for(url, html):
     ip_str, is_private = _check_dns(host or "")
     if not ip_str or is_private:
         return {}
-    pool = urllib3.HTTPSConnectionPool(ip_str, server_hostname=host, assert_hostname=host,
-                                       cert_reqs="CERT_REQUIRED", maxsize=6)
+    pool_kwargs = {"server_hostname": host, "assert_hostname": host, "cert_reqs": "CERT_REQUIRED", "maxsize": 6}
+    if _certifi is not None:
+        pool_kwargs["ca_certs"] = _certifi.where()
+    pool = urllib3.HTTPSConnectionPool(ip_str, **pool_kwargs)
 
     def fetch(key):
         part = urlsplit(key)
@@ -2282,7 +2309,7 @@ if __name__ == "__main__":
 
 #==================================================================================================
 # PHẦN 7 — PHÂN TÍCH NGỮ NGHĨA MINILM ONNX & TỔNG HỢP BẰNG CHỨNG (TẦNG 3)
-# Tệp gốc: src/layer3.py (228 dòng)
+# Tệp gốc: src/layer3.py (232 dòng)
 #==================================================================================================
 """Conditional visual and text evidence. No direct requests to an inference service."""
 # [đã khai báo ở đầu tệp] from __future__ import annotations
@@ -2313,7 +2340,11 @@ DOMAINS = {
     "momo": ("momo.vn",),
     "zalopay": ("zalopay.vn",),
     "vnpay": ("vnpay.vn",),
-    "google": ("google.com", "google.com.vn", "deepmind.google"),
+    "google": (
+        "google.com", "google.com.vn", "google.co.uk", "google.co.jp", "google.co.in",
+        "google.com.au", "google.com.sg", "google.de", "google.fr", "google.ca",
+        "google.co.kr", "google.com.tw", "google.com.br", "deepmind.google",
+    ),
     "github": ("github.com",),
     "python": ("python.org",),
     "microsoft": ("microsoft.com", "live.com"),

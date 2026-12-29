@@ -18,6 +18,11 @@ import numpy as np
 from PIL import Image, ImageOps
 import urllib3
 
+try:
+    import certifi as _certifi
+except ImportError:
+    _certifi = None
+
 from src.layer2_inspector import _check_dns
 
 REF = Path(__file__).resolve().parents[1] / "models" / "brand_signatures.json"
@@ -72,8 +77,10 @@ def assets_for(url, html):
     ip_str, is_private = _check_dns(host or "")
     if not ip_str or is_private:
         return {}
-    pool = urllib3.HTTPSConnectionPool(ip_str, server_hostname=host, assert_hostname=host,
-                                       cert_reqs="CERT_REQUIRED", maxsize=6)
+    pool_kwargs = {"server_hostname": host, "assert_hostname": host, "cert_reqs": "CERT_REQUIRED", "maxsize": 6}
+    if _certifi is not None:
+        pool_kwargs["ca_certs"] = _certifi.where()
+    pool = urllib3.HTTPSConnectionPool(ip_str, **pool_kwargs)
 
     def fetch(key):
         part = urlsplit(key)
