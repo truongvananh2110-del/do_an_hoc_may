@@ -273,12 +273,65 @@ FEATURE_NAMES: tuple[str, ...] = (
 )
 
 _IPV4_PREFIX_RE = re.compile(r"^\d{1,3}(\.\d{1,3}){3}$")
+_UNICODE_CONFUSABLE_TRANS = str.maketrans(
+    {
+        # Greek homoglyphs
+        "\u03b1": "a",  # α
+        "\u03b2": "b",  # β
+        "\u03b5": "e",  # ε
+        "\u03b7": "n",  # η
+        "\u03b9": "i",  # ι
+        "\u03ba": "k",  # κ
+        "\u03bd": "v",  # ν
+        "\u03bf": "o",  # ο
+        "\u03c1": "p",  # ρ
+        "\u03c2": "c",  # ς
+        "\u03c3": "o",  # σ
+        "\u03c4": "t",  # τ
+        "\u03c5": "u",  # υ
+        "\u03c7": "x",  # χ
+        "\u03c9": "w",  # ω
+        # Cyrillic homoglyphs
+        "\u0430": "a",  # а
+        "\u0432": "b",  # в
+        "\u0441": "c",  # с
+        "\u0435": "e",  # е
+        "\u0451": "e",  # ё
+        "\u04bb": "h",  # һ
+        "\u0456": "i",  # і
+        "\u0457": "i",  # ї
+        "\u0458": "j",  # ј
+        "\u043a": "k",  # к
+        "\u04cf": "l",  # ӏ
+        "\u043c": "m",  # м
+        "\u043e": "o",  # о
+        "\u0440": "p",  # р
+        "\u0455": "s",  # ѕ
+        "\u0442": "t",  # т
+        "\u0443": "y",  # у
+        "\u0445": "x",  # х
+        "\u0501": "d",  # ԁ
+        "\u0261": "g",  # ɡ
+        "\u0578": "n",  # ո
+    }
+)
 _HOMOGLYPH_TRANS = str.maketrans({"0": "o", "1": "l", "3": "e", "5": "s", "$": "s"})
 
 
+def _decode_idn_label(label: str) -> str:
+    """Decode Punycode (xn--...) domain labels into Unicode for homograph inspection."""
+    if label.startswith("xn--"):
+        try:
+            return label.encode("ascii").decode("idna").lower()
+        except (UnicodeError, ValueError):
+            return label
+    return label
+
+
 def _normalize_homoglyphs(label: str) -> str:
-    """Fold common visual lookalikes (0->o, 1->l, cl->d, rn->m) for typo checks."""
-    folded = label.translate(_HOMOGLYPH_TRANS)
+    """Decode IDN Punycode and fold Greek/Cyrillic/ASCII visual lookalikes for typo checks."""
+    decoded = _decode_idn_label(label.lower())
+    folded = decoded.translate(_UNICODE_CONFUSABLE_TRANS).translate(_HOMOGLYPH_TRANS)
     return folded.replace("cl", "d").replace("rn", "m").replace("vv", "w")
 
 
@@ -338,18 +391,19 @@ def _find_typosquat_match(sld: str) -> tuple[str, float] | None:
 
     best = 0.0
     best_brand = ""
-    sld_len = len(sld)
+    unicode_folded = _decode_idn_label(sld).translate(_UNICODE_CONFUSABLE_TRANS)
+    sld_len = len(unicode_folded)
     for brand in POPULAR_BRANDS:
         if len(brand) < 4:
             continue
         if abs(sld_len - len(brand)) <= 2:
-            ratio = SequenceMatcher(None, sld, brand).ratio()
+            ratio = SequenceMatcher(None, unicode_folded, brand).ratio()
             if ratio > best:
                 best = ratio
                 best_brand = brand
                 if best >= 0.95:
                     break
-    if (best >= 0.84 or (best >= 0.80 and best_brand and sld[0] == best_brand[0])) and best_brand:
+    if (best >= 0.84 or (best >= 0.80 and best_brand and unicode_folded[0] == best_brand[0])) and best_brand:
         return best_brand, best
     return None
 
@@ -423,7 +477,10 @@ def detect_brand_impersonation_in_domain(hostname: str) -> str | None:
     sub, sld, _, _ = split_domain_parts(clean_host)
     if not sld or sld in _POPULAR_BRAND_SET:
         return unexpected_brand_site(clean_host)
-    tokens = set(re.split(r"[-_.]", f"{sub}.{sld}" if sub else sld))
+    decoded_sub = ".".join(_decode_idn_label(part) for part in sub.split(".")) if sub else ""
+    decoded_sld = _decode_idn_label(sld)
+    folded_str = (f"{decoded_sub}.{decoded_sld}" if decoded_sub else decoded_sld).translate(_UNICODE_CONFUSABLE_TRANS)
+    tokens = set(re.split(r"[-_.]", folded_str))
     for brand in POPULAR_BRANDS:
         if brand in tokens:
             return brand

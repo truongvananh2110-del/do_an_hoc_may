@@ -55,6 +55,26 @@ class TestFeatureAndDomainFixes(unittest.TestCase):
             features.canonicalize_url_for_ml("https://example.org/?utm_source=http://evil.com"),
         )
 
+    def test_idn_greek_cyrillic_and_punycode_homograph_detected(self):
+        # Greek omicron/alpha, Cyrillic 'а', and Punycode xn-- spoofs must score 1.0
+        for host, expected_brand in [
+            ("g\u03bf\u03bfgle.com", "google"),
+            ("f\u03b1cebook.com", "facebook"),
+            ("p\u0430ypal.com", "paypal"),
+            ("vietc\u03bfmbank.com.vn", "vietcombank"),
+            ("xn--ggle-0nda.com", "google"),
+            ("xn--fcebook-1lf.com", "facebook"),
+            ("xn--pypal-4ve.com", "paypal"),
+            ("xn--vietcmbank-lqh.com.vn", "vietcombank"),
+        ]:
+            match = features.detect_domain_typosquat(host)
+            self.assertIsNotNone(match, f"Missed IDN homograph: {host}")
+            self.assertEqual(match[0], expected_brand)
+            self.assertGreaterEqual(match[1], 0.99)
+        # Clean official ASCII domains must remain unaffected
+        self.assertIsNone(features.detect_domain_typosquat("google.com"))
+        self.assertIsNone(features.detect_domain_typosquat("vietcombank.com.vn"))
+
 
 class TestLayer2SecurityFixes(unittest.TestCase):
     def test_dual_stack_ipv6_private_record_blocked(self):

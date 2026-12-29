@@ -34,6 +34,7 @@ from scripts.train_and_eval import (
     run_exp3_full_5fold_layer2_stacking,
 )
 from scripts.train_layer3 import train as train_layer3_fusion
+from src.eval_charts import ensure_dark_eval_charts, ensure_live_eval_charts
 from src.feedback_pipeline import get_approved_user_feedback, write_model_manifest
 from src.layer2_inspector import POLICY_VERSION
 
@@ -130,6 +131,8 @@ def fast_retrain_layer2_and_stacker() -> None:
     summary["weak_tls_p2"] = l2_model.content_.predict_proba([[0, 0, 0, 0], [1, 1, 1, 1]])[:, 1].tolist()
     summary["model_manifest_updated_at"] = manifest["updated_at"]
     summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    ensure_live_eval_charts(OUT_DIR, force=True)
+    ensure_dark_eval_charts(OUT_DIR, force=True)
 
     print("\n--- Layer 2 5-Fold Root-Domain Group-CV ---")
     print(l2_cv_df[["Thuat_Toan", "GroupCV5_Acc", "GroupCV5_Rec", "GroupCV5_F1", "GroupCV5_AUC"]].to_string(index=False))

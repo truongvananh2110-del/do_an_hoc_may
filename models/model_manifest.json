@@ -1,17 +1,17 @@
 {
   "policy_version": "web-evidence-v4",
-  "updated_at": "2026-12-29 01:08:26",
+  "updated_at": "2026-12-29 16:50:23",
   "files": {
     "phishing_detector.joblib": {
       "sha256": "bac77f1d6c2a239934b2231b57261950c9dfb3c72d891be93581f948aa67d2da",
       "size_bytes": 17897651
     },
     "layer2_detector.joblib": {
-      "sha256": "6f75ea12c3aad3502dda249fb233c28ce9f912af540ee5b1be9327cf710d6e44",
-      "size_bytes": 12338115
+      "sha256": "1d5814ac35d8a13a73b366ed1c7cd713b2966ac210f62c7d092bb30c3d27c125",
+      "size_bytes": 13185811
     },
     "meta_stacker.joblib": {
-      "sha256": "62adb47b15eaf530c640d8112c12787ba740d63d58788417e3fe3df6b77d0249",
+      "sha256": "59223524993424054eed30830f31cf9ebdd3338a4ca12b12418d747466e9a084",
       "size_bytes": 1453
     }
   }

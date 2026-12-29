@@ -16,9 +16,9 @@
       "defacement": 95260,
       "malware": 23590
     },
-    "layer2_clean_rows": 3977,
+    "layer2_clean_rows": 3995,
     "layer2_canonical_conflicts_removed": 0,
-    "layer2_unique_hosts": 3167,
+    "layer2_unique_hosts": 1742,
     "layer2_label_counts": {
       "0": 2375,
       "1": 1602
@@ -26,7 +26,8 @@
     "l1_rows_excluded_for_zero_l2_host_overlap": 103734,
     "l1_isolated_pool_urls": 495362,
     "l1_isolated_unique_hosts": 169265,
-    "approved_user_feedback_merged": 0
+    "approved_user_feedback_merged": 0,
+    "layer2_unique_root_domains": 1685
   },
   "random_vs_host_meta": {
     "sample_size": 60000,
@@ -72,54 +73,57 @@
     }
   },
   "layer2_stacking_meta": {
-    "n_total_oof_pages": 1762,
-    "n_unique_hosts": 1724,
+    "n_total_oof_pages": 1780,
+    "n_unique_hosts": 1742,
     "n_folds": 5,
     "host_overlap_l1_train_vs_l2_all": 0,
     "host_overlap_between_l2_folds": 0,
     "meta_weights": {
-      "p1_url": 1.3252,
-      "p2_web_ml": 1.1686,
-      "rule_risk": 0.2478,
-      "intercept": -2.7925,
+      "p1_url": 1.3242,
+      "p2_web_ml": 1.1425,
+      "rule_risk": 0.2551,
+      "intercept": -2.7126,
       "share_pct": {
-        "p1_url": 48.3,
-        "p2_web_ml": 42.6,
-        "rule_risk": 9.0
+        "p1_url": 48.7,
+        "p2_web_ml": 42.0,
+        "rule_risk": 9.4
       }
     },
     "mcnemar_stacking_vs_l1": {
-      "a_better": 392,
-      "b_better": 47,
-      "chi2": 269.5581,
-      "p_value": 1.4165197924722442e-60
+      "a_better": 379,
+      "b_better": 46,
+      "chi2": 259.3506,
+      "p_value": 2.3772401972255557e-58
     },
     "mcnemar_stacking_vs_l2": {
-      "a_better": 69,
-      "b_better": 19,
-      "chi2": 27.2841,
-      "p_value": 1.7565069411273227e-07
+      "a_better": 83,
+      "b_better": 35,
+      "chi2": 18.7203,
+      "p_value": 1.5135940378624887e-05
     },
     "mcnemar_stacking_vs_avg": {
-      "a_better": 85,
-      "b_better": 20,
-      "chi2": 39.0095,
-      "p_value": 4.217430806262931e-10
+      "a_better": 94,
+      "b_better": 16,
+      "chi2": 53.9,
+      "p_value": 2.1095770298888535e-13
     },
     "bootstrap_95ci_stacking_oof": {
       "accuracy_ci95": [
-        0.9336,
-        0.9557
+        0.9264,
+        0.9489
       ],
       "f1_ci95": [
-        0.6473,
-        0.7564
+        0.6418,
+        0.7494
       ],
       "recall_ci95": [
-        0.5988,
-        0.7355
+        0.6187,
+        0.7466
       ]
-    }
+    },
+    "n_unique_root_domains": 1685,
+    "max_rows_per_root_domain_cap": 5,
+    "approved_feedback_ingested_l2": 10
   },
   "live_ood_meta": {
     "policy_version": "web-evidence-v4",
@@ -188,38 +192,39 @@
   "distribution": [
     {
       "label": 0,
-      "n": 1588,
-      "hosts": 1580,
-      "root_domains": 1570,
+      "n": 1593,
+      "hosts": 1585,
+      "root_domains": 1575,
       "max_rows_host": 2,
       "median_html": 177336,
-      "short_html": 34,
+      "short_html": 35,
       "unknown_age": 2,
-      "young": 535,
-      "known_age": 1586
+      "young": 536,
+      "known_age": 1591
     },
     {
       "label": 1,
-      "n": 174,
-      "hosts": 144,
-      "root_domains": 107,
+      "n": 187,
+      "hosts": 157,
+      "root_domains": 118,
       "max_rows_host": 5,
-      "median_html": 19904,
+      "median_html": 21071,
       "short_html": 20,
       "unknown_age": 49,
-      "young": 74,
-      "known_age": 125
+      "young": 82,
+      "known_age": 138
     }
   ],
   "weak_tls_coefficients": [
-    1.0543039163763859,
-    0.5667854685380042,
-    1.25040139773304,
+    0.9735039267102142,
+    0.6506862584163376,
+    1.2158063134593575,
     0.35
   ],
   "weak_tls_p2": [
-    0.22630046187434433,
-    0.8799726053980492
+    0.22664952532637295,
+    0.8768215136519144
   ],
-  "total_elapsed_sec": 1275.93
+  "total_elapsed_sec": 1275.93,
+  "model_manifest_updated_at": "2026-12-29 16:50:23"
 }
