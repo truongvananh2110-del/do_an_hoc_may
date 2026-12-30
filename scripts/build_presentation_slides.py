@@ -595,9 +595,10 @@ def build_deck() -> None:
          r["GroupCV3_F1"].replace(".", ","), r["GroupCV3_AUC"].replace(".", ",")]
         for r in tune
     ]
+    best_tune_idx = {i for i, r in enumerate(tune) if r["Cau_Hinh"] == l1.get("Best_Tuned_Config")} or {0}
     add_table(sl, 0.45, 2.60, 6.45, 2.05,
               ["Cấu hình HGB", "LR", "Lá", "Mẫu/lá", "3-Fold F1", "3-Fold AUC"],
-              tune_rows, [28, 9, 9, 10, 22, 22], font_size=8.8, left_cols=1, highlight_rows={2})
+              tune_rows, [28, 9, 9, 10, 22, 22], font_size=8.8, left_cols=1, highlight_rows=best_tune_idx)
 
     add_textbox(sl, 0.45, 4.76, 6.45, 0.28, "B. Tỷ lệ phân loại đúng theo 4 nhóm URL (16.437 host mới hoàn toàn)", size=11.0, bold=True, color=NAVY)
     l1_rows = [
@@ -705,20 +706,26 @@ def build_deck() -> None:
               ["Cấu hình", "Acc", "Prec", "Rec", "F1", "AUC", "ECE", "FP", "FN"],
               ab_rows, [28, 10, 10, 9, 10, 10, 9, 7, 7], font_size=8.8, left_cols=1, highlight_rows={4})
 
+    def f_sci(v: float) -> str:
+        s_val = f"{float(v):.2e}"
+        mant, exp = s_val.split("e")
+        sup_map = str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
+        return f"{mant.replace('.', ',')} × 10{str(int(exp)).translate(sup_map)}"
+
     mc1, mc2, mc3 = l2m["mcnemar_stacking_vs_l1"], l2m["mcnemar_stacking_vs_l2"], l2m["mcnemar_stacking_vs_avg"]
     add_textbox(sl, 0.45, 4.18, 7.65, 0.28, "B. Kiểm định McNemar xác nhận vượt trội có ý nghĩa thống kê (α = 0,05)", size=11.0, bold=True, color=NAVY)
     add_table(sl, 0.45, 4.48, 7.65, 1.65,
               ["Cặp so sánh", "Stacking đúng (b)", "Đối chứng đúng (c)", "χ²", "p-value"],
               [
-                  ["Stacking vs Chỉ Tầng 1", str(mc1["a_better"]), str(mc1["b_better"]), f_num(mc1["chi2"], 2), "1,42 × 10⁻⁶⁰"],
-                  ["Stacking vs Chỉ Tầng 2", str(mc2["a_better"]), str(mc2["b_better"]), f_num(mc2["chi2"], 2), "1,76 × 10⁻⁷"],
-                  ["Stacking vs Trung bình 50/50", str(mc3["a_better"]), str(mc3["b_better"]), f_num(mc3["chi2"], 2), "4,22 × 10⁻¹⁰"],
+                  ["Stacking vs Chỉ Tầng 1", str(mc1["a_better"]), str(mc1["b_better"]), f_num(mc1["chi2"], 2), f_sci(mc1["p_value"])],
+                  ["Stacking vs Chỉ Tầng 2", str(mc2["a_better"]), str(mc2["b_better"]), f_num(mc2["chi2"], 2), f_sci(mc2["p_value"])],
+                  ["Stacking vs Trung bình 50/50", str(mc3["a_better"]), str(mc3["b_better"]), f_num(mc3["chi2"], 2), f_sci(mc3["p_value"])],
               ],
               [34, 18, 20, 12, 16], font_size=9.2, left_cols=1, highlight_rows={0, 1, 2})
 
     add_rect(sl, 0.45, 6.26, 7.65, 0.68, BLUE_LIGHT, BLUE, radius=True)
     add_textbox(sl, 0.62, 6.35, 7.35, 0.50,
-                "Kết luận: Stacking vượt +0,2771 F1 so với Tầng 1, +0,1509 so với Tầng 2, +0,0945 so với trung bình 50/50 và giảm báo nhầm từ 418 xuống còn 51 (p < 10⁻⁶).",
+                "Kết luận: Stacking vượt +0,2771 F1 so với Tầng 1, +0,1509 so với Tầng 2, +0,0945 so với trung bình 50/50 và giảm báo nhầm từ 418 xuống còn 51 (p < 10⁻⁴).",
                 size=10.5, bold=True, color=NAVY)
 
     add_image_fit(sl, EVAL / "03_zero_leakage_5fold_ablation.png", 8.30, 1.25, 4.58, 5.68, border=True)
